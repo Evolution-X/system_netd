@@ -104,9 +104,11 @@ TEST(NetdHwUtilsTest, IsValidForwardingPair) {
     EXPECT_TRUE(isValidForwardingPair("oem0", "dummy2", getNetForIf));
     EXPECT_TRUE(isValidForwardingPair("dummy2", "oem0", getNetForIf));
 
-    // Case 3: One interface is OEM, but the other is non-OEM and not ipsec/dummy -> invalid
-    EXPECT_FALSE(isValidForwardingPair("oem0", "wlan0", getNetForIf));
-    EXPECT_FALSE(isValidForwardingPair("wlan0", "oem0", getNetForIf));
+    // Case 2b: One interface is OEM and the other is wlan* -> valid (Qualcomm netmgrd IWLAN)
+    EXPECT_TRUE(isValidForwardingPair("oem0", "wlan0", getNetForIf));
+    EXPECT_TRUE(isValidForwardingPair("wlan0", "oem0", getNetForIf));
+
+    // Case 3: One interface is OEM, but the other is non-OEM and not ipsec/dummy/wlan -> invalid
     EXPECT_FALSE(isValidForwardingPair("oem0", "eth0", getNetForIf));
     EXPECT_FALSE(isValidForwardingPair("eth0", "oem0", getNetForIf));
     EXPECT_FALSE(isValidForwardingPair("oem0", "lo", getNetForIf));
